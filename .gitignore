@@ -1,0 +1,74 @@
+# --------------------
+# Python
+# --------------------
+__pycache__/
+*.py[cod]
+*.so
+*.log
+*.tmp
+*.bak
+*.swp
+*.swo
+
+# --------------------
+# Ambientes Virtuais
+# --------------------
+venv/
+.env/
+.env.bak/
+.venv/
+
+# --------------------
+# Notebooks
+# --------------------
+.ipynb_checkpoints/
+
+# --------------------
+# Arquivos de modelos
+# --------------------
+*.pkl
+*.joblib
+*.h5
+*.ckpt
+*.pt
+*.onnx
+
+# --------------------
+# Arquivos de dados e resultados
+# --------------------
+*.csv
+*.tsv
+*.xlsx
+*.xls
+*.json
+*.parquet
+*.db
+results/
+outputs/
+artifacts/
+data/
+models/
+
+# --------------------
+# Arquivos temporários
+# --------------------
+*.log
+*.tmp
+
+# --------------------
+# IDEs
+# --------------------
+# VSCode
+.vscode/
+
+# PyCharm
+.idea/
+
+# Jupyter
+.jupyter/
+
+# --------------------
+# Outros
+# --------------------
+.DS_Store
+Thumbs.db

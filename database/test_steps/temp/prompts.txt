@@ -1,0 +1,130 @@
+Agora vamos fazer a criação de alguns modelos, a ideia vai ser o seguinte.
+
+1 - Criar modelos de machine learning (DistilBERT, LogReg, SVM, LightGBM, XGB, ExtreaTrees, RandomForest, MLP, KNN, GNB, CB e LSTM)
+2 - Vamos utilizar o gridsreach para otimizar os hiperparametros
+3 - Utilizar o community (agora train_data) (renomeei o industrial para test_data) para treinar estes modelos e avaliar usando a técnica de cross validation com 5k folds.
+4 - Quero que plote uma tabela dos modelos para acuracia, precisão, recall, f1-score, training time e prediction time (adicione tambem o numero de samples que foram utilizadas neste treinamento)
+5 - Ao final, vamos salvar todos esses modelos e hiperparametros localmente no computador para em um outro momento criarmos um novo jupyter notebook e usarmos ele para validar o "test_data" e coletar mais métricas.
+
+
+Estrutura de Dados
+
+database/community_data.xlsx → train_data
+Base rotulada que será usada para treinar e validar os modelos.
+
+database/test_data.csv
+Base separada que só será usada depois, em um segundo momento, para avaliação final dos modelos salvos.
+
+⚙️ Processo de Treinamento e Avaliação
+1. Pré-processamento
+
+Ler o train_data (a aba/arquivo rotulado).
+
+Separar as colunas:
+
+step → texto (feature)
+
+label → classe (target: Precondição, Ação, Resultado).
+
+Vetorização do texto:
+
+TF-IDF (para modelos tradicionais: LogReg, SVM, KNN, NB, RF, ExtraTrees, XGB, LGBM, CB, MLP).
+
+Embeddings + RNN (LSTM).
+
+Transformers embeddings (DistilBERT).
+
+2. Modelos a treinar
+
+Tradicionais (ML clássicos)
+
+Logistic Regression (LogReg)
+
+Support Vector Machine (SVM)
+
+K-Nearest Neighbors (KNN)
+
+Gaussian Naive Bayes (GNB)
+
+Random Forest (RF)
+
+ExtraTrees (ET)
+
+XGBoost (XGB)
+
+LightGBM (LGBM)
+
+CatBoost (CB)
+
+Redes neurais
+
+Multi-layer Perceptron (MLP – Scikit-learn)
+
+LSTM (Keras/TensorFlow)
+
+Transformers
+
+DistilBERT (HuggingFace Transformers)
+
+3. Hiperparâmetros
+
+Usar GridSearchCV para encontrar os melhores hiperparâmetros em cada modelo.
+
+Para redes neurais (MLP/LSTM), usar KerasClassifier (ou pipeline equivalente) integrado ao GridSearch.
+
+Para DistilBERT, usar HuggingFace Trainer ou adaptar grid limitado (ex.: learning rate, batch size, epochs).
+
+4. Avaliação
+
+Técnica: 5-fold cross validation.
+
+Para cada modelo, coletar as métricas:
+
+Accuracy
+
+Precision
+
+Recall
+
+F1-score
+
+Training time (tempo médio por fold)
+
+Prediction time (tempo médio de inferência)
+
+Número de amostras usadas
+
+5. Resultados
+
+Gerar uma tabela comparativa (pandas DataFrame, exportável para CSV/Excel).
+
+Cada linha → um modelo.
+
+Colunas → métricas e tempos.
+
+Exemplo de tabela:
+
+Modelo	Accuracy	Precision	Recall	F1	TrainTime (s)	PredTime (s)	Samples
+DistilBERT	0.9853	0.9860	0.9854	0.9856	186.9	4.5	2000
+LogReg	0.9783	0.9796	0.9778	0.9784	0.82	0.0002	2000
+SVM	0.9765	0.9771	0.9765	0.9767	0.06	0.0017	2000
+…	…	…	…	…	…	…	…
+6. Persistência
+
+Salvar em models/:
+
+Os modelos treinados (.joblib ou .h5 para Keras, .bin para Transformers).
+
+Os melhores hiperparâmetros (em .json ou .pkl).
+
+A tabela de resultados (CSV/Excel).
+
+7. Próximo passo
+
+Criar um notebook de validação que:
+
+Carrega os modelos salvos.
+
+Usa o test_data.csv para medir métricas finais (generalização real).
+
+Gera gráficos (matriz de confusão, comparação de F1 etc).
